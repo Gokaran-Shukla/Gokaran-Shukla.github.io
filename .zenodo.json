@@ -1,0 +1,23 @@
+{
+  "title": "Gokaran Shukla — personal academic website",
+  "upload_type": "other",
+  "description": "Personal academic website of Gokaran Shukla: research in computational condensed matter physics and materials science, publications, software and open courses.",
+  "creators": [
+    {
+      "name": "Shukla, Gokaran",
+      "orcid": "0000-0001-9332-3332",
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Gokaran-Shukla/Gokaran-Shukla.github.io",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://gokaran-shukla.github.io",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
