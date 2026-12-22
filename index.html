@@ -227,7 +227,14 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .pub { grid-template-columns: 1fr; gap: 6px; }
   .cite { justify-self: start; }
   .contact .wrap { grid-template-columns: 1fr; padding-block: 56px; }
+}
+.menu-btn { display: none; }
+@media (max-width: 900px) {
+  .nav .wrap { position: relative; }
+  .menu-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; font: 500 13.5px var(--f-body, inherit); color: var(--hero-ink); background: transparent; border: 1px solid var(--hero-muted); border-radius: 4px; cursor: pointer; }
   .nav nav { display: none; }
+  .nav nav.open { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; position: absolute; top: 100%; left: 0; right: 0; padding: 10px 20px 16px; background: var(--hero-bg); border: 1px solid var(--hero-muted); }
+  .nav nav.open a { padding: 11px 0; font-size: 15px; color: var(--hero-ink); }
 }
 </style>
 </head>
@@ -237,7 +244,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 <header class="nav gut">
   <div class="wrap">
     <a class="mono-mark" href="#top"><b>GS</b>Gokaran Shukla</a>
-    <nav aria-label="Sections">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Sections">
       <a href="#research">Research</a>
       <a href="#career">Career</a>
       <a href="#publications">Publications</a>
@@ -595,5 +603,15 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 })();
 </script>
 
+<script>
+(() => {
+  const b = document.querySelector('.menu-btn'), n = document.getElementById('site-nav');
+  const set = o => { n.classList.toggle('open', o); b.setAttribute('aria-expanded', o); };
+  b.addEventListener('click', () => set(!n.classList.contains('open')));
+  n.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+  document.addEventListener('click', e => { if (!e.target.closest('.nav')) set(false); });
+})();
+</script>
 </body>
 </html>
